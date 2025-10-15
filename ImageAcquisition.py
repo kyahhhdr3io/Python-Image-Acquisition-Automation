@@ -1,16 +1,7 @@
-# create_env.py
-# Content to be written to the .env file
-
-env_content = """GEMINI_API_KEY="API KEY"
-SERPAPI_API_KEY="API KEY"
-"""
-
-# Create and write to .env file
-with open(".env", "w") as f:
-    f.write(env_content)
-
-print(".env file created successfully!")
-
+# Description: This script automates the process of gathering high-quality images for a gardening-themed YouTube video.
+# It extracts key topics from a provided script, creates organized folders, downloads relevant images from the web,
+# and generates new images using Google's Gemini API. The script emphasizes robust error handling, parallel processing,
+# and improved prompting techniques to ensure the acquisition of suitable images.
 import os
 import re
 import time
@@ -24,6 +15,7 @@ from PIL import Image, UnidentifiedImageError
 from io import BytesIO
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import threading
+import sys
 
 # --- CONFIGURATION ---
 # Load environment variables from .env file
@@ -35,38 +27,14 @@ load_dotenv()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 SERPAPI_API_KEY = os.getenv("SERPAPI_API_KEY")
 
-# --- Project Parameters ---
-SCRIPT_FILE_PATH = "garden_video06.txt"
-OUTPUT_DIRECTORY = "image_assets"
-IMAGES_TO_DOWNLOAD = 2  # Quantity of images to download per topic
-IMAGES_TO_GENERATE = 2  # Quantity of images to generate per topic
-# Specify the model for generating images. Imagen 4 is a powerful choice.
-IMAGE_GENERATION_MODEL = "gemini-2.5-flash-image"
+# Specify the model for generating images.
+GENERATION_MODEL = "gemini-2.5-flash-image"
 
 # Configure the Gemini API client
 genai.configure(api_key=GEMINI_API_KEY)
 
 
 # --- HELPER FUNCTIONS ---
-
-def select_gemini_model(script_content: str) -> str:
-    """
-    Analyzes the script's complexity to select the most suitable Gemini model for text tasks.
-    A simple heuristic is used: word count.
-    - Short/Simple scripts (< 700 words): Use Flash for speed and cost-efficiency.
-    - Long/Complex scripts (>= 700 words): Use Pro for deeper understanding and quality.
-    """
-    word_count = len(script_content.split())
-    print(f"📄 Script analysis: {word_count} words found.")
-
-    if word_count < 700:
-        model = "gemini-2.5-flash"
-        print(f"✅ Text model selected: {model} (Optimized for speed and efficiency).")
-    else:
-        model = "gemini-2.5-pro"
-        print(f"✅ Text model selected: {model} (Optimized for complex analysis and high-quality generation).")
-    return model
-
 
 def extract_topics(script_content: str, model_name: str) -> List[str]:
     """
@@ -76,10 +44,12 @@ def extract_topics(script_content: str, model_name: str) -> List[str]:
     try:
         model = genai.GenerativeModel(model_name)
         prompt = (
-            "Analyze the following YouTube script. Identify every distinct vegetable, "
-            "fruit, or main gardening topic mentioned. Respond with only a "
-            "comma-separated list of these topics. Use underscores instead of spaces "
-            "for multi-word topics (e.g., Pest_Control). Do not include any other text."
+            f"Analyze the following YouTube script, which is divided into chapters. "
+            f"Identify only the distinct vegetables, fruits, or key gardening topics explicitly mentioned across the entire script. "
+            f"Avoid listing duplicates or overly similar terms. "
+            f"Respond with a concise, comma-separated list of unique topics only, focusing the on the significant topics. "
+            f"Use underscores instead of spaces for multi-word topics (e.g., Pest_Control). "
+            f"Do not include any explanations or extra text. "
             f"\n\nSCRIPT:\n{script_content}"
         )
         response = model.generate_content(prompt)
@@ -300,7 +270,7 @@ def _generate_single_image(
         try:
             images = image_model.generate_content(
                 img_prompt,
-                generation_config={"candidate_count": 1}
+                generation_config = {"candidate_count": 1}
             )
 
             if not images.candidates:
@@ -322,7 +292,6 @@ def _generate_single_image(
 
         except UnidentifiedImageError:
             print(f"     ❌ Failed (model returned text instead of image) for prompt.")
-            print(images)
             return None  # Don't retry if the model is giving bad data
         except Exception as e:
             print(f"     ❌ API Error: {e}. Retrying in {backoff_factor ** attempt}s...")
@@ -381,7 +350,7 @@ def generate_images_for_topic(topic: str, base_dir: str, quantity: int, text_mod
 
 # --- MAIN EXECUTION ---
 
-def main():
+def main(script_file_path: str, output_directory: str, img_count_download: int, img_count_generate: int):
     """
     Main function to orchestrate the entire resource gathering process.
     """
@@ -395,39 +364,42 @@ def main():
 
     # Phase 1: Read Script and Select Model
     try:
-        with open(SCRIPT_FILE_PATH, "r", encoding="utf-8") as f:
+        with open(script_file_path, "r", encoding="utf-8") as f:
             script_content = f.read()
     except FileNotFoundError:
-        print(f"❌ CRITICAL ERROR: Script file not found at '{SCRIPT_FILE_PATH}'")
+        print(f"❌ CRITICAL ERROR: Script file not found at '{script_file_path}'")
         return
 
-    text_model_choice = select_gemini_model(script_content)
+    model_choice = "gemini-2.5-pro"
 
     # Phase 2: Extract Topics and Create Folders
-    topics = extract_topics(script_content, text_model_choice)
+    topics = extract_topics(script_content, model_choice)
     if not topics:
         print("❌ No topics were extracted. Exiting.")
         return
 
-    create_topic_folders(OUTPUT_DIRECTORY, topics)
+    create_topic_folders(output_directory, topics)
 
-    # if IMAGES_TO_DOWNLOAD > 0:
-    #     download_images(topics, OUTPUT_DIRECTORY, IMAGES_TO_DOWNLOAD)
-    # else:
-    #     print("\n⏭️  Skipping image download because IMAGES_TO_DOWNLOAD is set to 0.")
 
     # Phase 3: Acquire Images for Each Topic
     for topic in topics:
         print(f"\n{'=' * 50}\nProcessing Topic: {topic}\n{'=' * 50}")
         # Download existing images from the web
-        download_images_for_topic(topic, OUTPUT_DIRECTORY, IMAGES_TO_DOWNLOAD, text_model_choice)
+        download_images_for_topic(topic, output_directory, img_count_download, model_choice)
         # Generate new images using AI
-        generate_images_for_topic(topic, OUTPUT_DIRECTORY, IMAGES_TO_GENERATE, text_model_choice,
-                                  IMAGE_GENERATION_MODEL)
+        generate_images_for_topic(topic, output_directory, img_count_generate, model_choice,
+                                  GENERATION_MODEL)
 
     print(f"\n\n🎉 --- Automation Complete! --- 🎉")
-    print(f"All assets have been organized in the '{OUTPUT_DIRECTORY}' folder.")
+    print(f"All assets have been organized in the '{output_directory}' folder.")
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) < 3:
+        print("Usage: python main.py <script_file_path> <output_directory>")
+    else:
+        script_path = sys.argv[1]
+        output_dir = sys.argv[2]
+        download_cnt = sys.argv[3]
+        generate_cnt = sys.argv[4]
+        main(script_path, output_dir, int(download_cnt), int(generate_cnt))
