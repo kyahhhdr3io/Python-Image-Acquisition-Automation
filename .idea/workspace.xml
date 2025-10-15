@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d93257a5-e059-43f5-a686-7a14bd3be143" name="Changes" comment="Added txt file, removed API Keys">
-      <change beforePath="$PROJECT_DIR$/.env" beforeDir="false" afterPath="$PROJECT_DIR$/.env" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ImageAcquisition.py" beforeDir="false" afterPath="$PROJECT_DIR$/ImageAcquisition.py" afterDir="false" />
-    </list>
+    <list default="true" id="d93257a5-e059-43f5-a686-7a14bd3be143" name="Changes" comment="Remove hardcoded creation of env file.&#10;Remove the selection of model.&#10;Make script and directory into a parameter including how many images to download and generate&#10;Lessen up the generated folder eliminating duplicates and overly similar topic." />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -44,19 +40,20 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.ImageAcquisition.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.ImageAcquisition.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "master",
+    "junie.onboarding.icon.badge.shown": "true",
+    "to.speed.mode.migration.done": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <recent_temporary>
       <list>
@@ -95,7 +92,15 @@
       <option name="project" value="LOCAL" />
       <updated>1760492675597</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Remove hardcoded creation of env file.&#10;Remove the selection of model.&#10;Make script and directory into a parameter including how many images to download and generate&#10;Lessen up the generated folder eliminating duplicates and overly similar topic.">
+      <option name="closed" value="true" />
+      <created>1760533384749</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1760533384749</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -111,6 +116,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Added txt file, removed API Keys" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added txt file, removed API Keys" />
+    <MESSAGE value="Remove hardcoded creation of env file.&#10;Remove the selection of model.&#10;Make script and directory into a parameter including how many images to download and generate&#10;Lessen up the generated folder eliminating duplicates and overly similar topic." />
+    <option name="LAST_COMMIT_MESSAGE" value="Remove hardcoded creation of env file.&#10;Remove the selection of model.&#10;Make script and directory into a parameter including how many images to download and generate&#10;Lessen up the generated folder eliminating duplicates and overly similar topic." />
   </component>
 </project>
