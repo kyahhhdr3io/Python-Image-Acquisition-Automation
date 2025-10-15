@@ -4,8 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d93257a5-e059-43f5-a686-7a14bd3be143" name="Changes" comment="Remove hardcoded creation of env file.&#10;Remove the selection of model.&#10;Make script and directory into a parameter including how many images to download and generate&#10;Lessen up the generated folder eliminating duplicates and overly similar topic.">
-      <change afterPath="$PROJECT_DIR$/.env.examples" afterDir="false" />
+    <list default="true" id="d93257a5-e059-43f5-a686-7a14bd3be143" name="Changes" comment="Adding .env.example file">
+      <change afterPath="$PROJECT_DIR$/v2 ImageAcquisition.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,6 +47,7 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python.ImageAcquisition.executor": "Run",
+    "Python.v2 ImageAcquisition.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -53,13 +55,36 @@
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "master",
     "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/Users/dacer/PycharmProjects/PythonProject/ImageAcquisition",
     "to.speed.mode.migration.done": "true"
   }
 }]]></component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Python.v2 ImageAcquisition">
+    <configuration name="v2 ImageAcquisition" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="ImageAcquisition" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/v2 ImageAcquisition.py" />
+      <option name="PARAMETERS" value="garden_video06.txt image_assets 2 2" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Python.ImageAcquisition" />
+        <item itemvalue="Python.v2 ImageAcquisition" />
       </list>
     </recent_temporary>
   </component>
@@ -110,7 +135,15 @@
       <option name="project" value="LOCAL" />
       <updated>1760533406655</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Adding .env.example file">
+      <option name="closed" value="true" />
+      <created>1760533652669</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1760533652669</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -127,6 +160,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Added txt file, removed API Keys" />
     <MESSAGE value="Remove hardcoded creation of env file.&#10;Remove the selection of model.&#10;Make script and directory into a parameter including how many images to download and generate&#10;Lessen up the generated folder eliminating duplicates and overly similar topic." />
-    <option name="LAST_COMMIT_MESSAGE" value="Remove hardcoded creation of env file.&#10;Remove the selection of model.&#10;Make script and directory into a parameter including how many images to download and generate&#10;Lessen up the generated folder eliminating duplicates and overly similar topic." />
+    <MESSAGE value="Adding .env.example file" />
+    <option name="LAST_COMMIT_MESSAGE" value="Adding .env.example file" />
   </component>
 </project>
